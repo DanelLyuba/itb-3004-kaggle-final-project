@@ -1,0 +1,9 @@
+model,mean_RMSE_log,std,min,max,mean_MAE_usd
+Baseline: global median,0.3999,0.0284,0.3598,0.424,54044.8776
+Baseline: neighbourhood median,0.2813,0.0105,0.2691,0.2939,36657.7454
+"Ridge, raw-price target",0.1709,0.0173,0.1498,0.1902,19018.5788
+"Ridge, log-price target",0.1549,0.0358,0.1315,0.2082,17801.6738
+"GBM, raw-price target",0.1445,0.0068,0.1373,0.1536,17272.4081
+"GBM, log-price target",0.1403,0.0121,0.1251,0.1542,16766.9515
+"GBM, log target, depth 3",0.1349,0.0107,0.1263,0.1489,15664.4034
+"Random forest, log target",0.1457,0.0107,0.1339,0.1589,16625.1438
