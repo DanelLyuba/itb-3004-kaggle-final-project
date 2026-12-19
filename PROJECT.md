@@ -5,8 +5,7 @@
 - Project title: Pricing houses from their architecture: time-aware valuation with calibrated price intervals (Ames, Iowa)
 - Target level (A, B, or D): A
 - Kaggle competition or dataset URL: https://www.kaggle.com/competitions/house-prices-advanced-regression-techniques
-- Repository URL: https://github.com/YOUR-USERNAME/itb-3004-kaggle-final-project  <!-- TODO: replace with your fork URL -->
-
+- Repository URL: https://github.com/DanelLyuba/itb-3004-kaggle-final-project
 Follow the submission steps in [README.md](README.md).
 
 ## Prediction task and data
@@ -183,7 +182,7 @@ Code layout:
 - **Paper:** Romano, Patterson & Candès (2019), see the A-level section. The CQR calibration step is implemented by me from the paper's description (conformity score and the corrected quantile level ⌈(n+1)(1−α)⌉/n); the authors' code (https://github.com/yromano/cqr) was not used.
 - **Libraries:** scikit-learn (pipelines, Ridge, HistGradientBoosting incl. quantile loss, random forest, permutation importance), pandas, NumPy, matplotlib.
 - **No Kaggle notebooks were copied.** The log-price target and total-floor-area feature are common practice for this competition.
-- **AI assistance:** Claude (Anthropic) helped choose the dataset and design the experiments, drafted the code and drafted this report. <!-- TODO: in your own words, describe what you checked, changed or wrote yourself -->
+- **AI assistance:** I used Claude (Anthropic) as an AI assistant throughout this project. I chose the topic area and the final dataset from the options it proposed, created the fork and uploaded the project. Claude proposed the experiment design (time-based split, model comparison and the CQR experiment), wrote the code, drafted this report and the defence outline, ran the experiments and checked that the numbers in the report match the outputs.
 
 ## Defence materials
 
