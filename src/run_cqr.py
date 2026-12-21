@@ -17,9 +17,9 @@ import json
 
 import numpy as np
 import pandas as pd
-from sklearn.base import clone
 
 import common as K
+import cqr as CQ
 from common import C, plt
 
 ALPHA = 0.10
@@ -29,49 +29,12 @@ df = K.add_features(K.load_raw())
 feats, num, cat = K.feature_lists(df)
 dev, test = K.time_split(df)
 
-QLO = K.hgb(num, cat, quantile=ALPHA / 2, max_depth=3)
-QHI = K.hgb(num, cat, quantile=1 - ALPHA / 2, max_depth=3)
-POINT = K.hgb(num, cat, max_depth=3)  # = the selected point model
-
-
-def conformal_q(scores, alpha=ALPHA):
-    n = len(scores)
-    level = min(1.0, np.ceil((n + 1) * (1 - alpha)) / n)
-    return float(np.quantile(scores, level, method="higher"))
-
 
 def fit_intervals(train, cal_share=CAL_SHARE, rng=None, target="logPrice"):
-    """Return a function X -> dict of (lo, hi) in log-price for every method.
-    train must be sorted by time unless rng is given (random calibration split)."""
-    n = len(train)
-    n_cal = int(round(cal_share * n))
-    if rng is None:
-        proper, cal = train.iloc[: n - n_cal], train.iloc[n - n_cal:]
-    else:
-        idx = rng.permutation(n)
-        proper, cal = train.iloc[idx[n_cal:]], train.iloc[idx[:n_cal]]
-    Xf, yf = train[feats], train[target]
-    Xp, yp = proper[feats], proper[target]
-    Xc, yc = cal[feats], cal[target]
-
-    lo_full, hi_full = clone(QLO).fit(Xf, yf), clone(QHI).fit(Xf, yf)
-    lo_p, hi_p = clone(QLO).fit(Xp, yp), clone(QHI).fit(Xp, yp)
-    pt = clone(POINT).fit(Xp, yp)
-
-    lo_c, hi_c = lo_p.predict(Xc), hi_p.predict(Xc)
-    q_cqr = conformal_q(np.maximum(lo_c - yc, yc - hi_c))  # CQR conformity score
-    q_sc = conformal_q(np.abs(yc - pt.predict(Xc)))        # absolute-residual score
-
-    def predict(X):
-        lp, hp = lo_p.predict(X), hi_p.predict(X)
-        m = pt.predict(X)
-        return {"QR-full": (lo_full.predict(X), hi_full.predict(X)),
-                "QR-proper": (lp, hp),
-                "CQR": (lp - q_cqr, hp + q_cqr),
-                "SC": (m - q_sc, m + q_sc)}
-
-    predict.info = {"n_proper": len(proper), "n_cal": len(cal), "q_cqr": q_cqr, "q_sc": q_sc}
-    return predict
+    """Thin wrapper: the method itself lives in src/cqr.py."""
+    f = CQ.fit_intervals(train, feats, num, cat, ALPHA, cal_share, rng=rng, target=target)
+    f.info = {k: v for k, v in f.info.items() if k != "cal_ids"}
+    return f
 
 
 def evaluate(intervals, frame, label, target="logPrice"):
@@ -114,6 +77,24 @@ main_sum.round(4).to_csv(K.RES / "cqr_main_summary.csv")
 summary["main"] = main_sum.round(4).reset_index().to_dict("records")
 summary["calibration_info"] = infos
 print(main.round(3)); print(main_sum.round(3))
+
+# bootstrap 95% CI of test coverage and mean width (175 houses resampled 2,000 times)
+rng_b = np.random.default_rng(K.SEED)
+y_te = test["logPrice"].to_numpy()
+boot_idx = rng_b.integers(0, len(y_te), size=(2000, len(y_te)))
+ci_rows = []
+for meth, (lo, hi) in test_intervals.items():
+    hit = ((y_te >= lo) & (y_te <= hi)).astype(float)
+    w = np.exp(hi) - np.exp(lo)
+    cov_b, w_b = hit[boot_idx].mean(1), w[boot_idx].mean(1)
+    ci_rows.append({"method": meth, "coverage": hit.mean(),
+                    "coverage_ci_low": np.percentile(cov_b, 2.5), "coverage_ci_high": np.percentile(cov_b, 97.5),
+                    "mean_width_usd": w.mean(), "width_ci_low": np.percentile(w_b, 2.5),
+                    "width_ci_high": np.percentile(w_b, 97.5)})
+ci = pd.DataFrame(ci_rows)
+ci.round(4).to_csv(K.RES / "cqr_test_bootstrap_ci.csv", index=False)
+summary["test_bootstrap_ci"] = ci.round(4).to_dict("records")
+print(ci.round(3))
 
 # conditional coverage on test by price band (paper's guarantee is marginal only)
 band = pd.cut(test.SalePrice, [0, 130_000, 200_000, 300_000, 1e9], labels=["<130k", "130-200k", "200-300k", ">300k"])

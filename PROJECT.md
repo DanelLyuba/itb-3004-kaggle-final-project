@@ -6,6 +6,7 @@
 - Target level (A, B, or D): A
 - Kaggle competition or dataset URL: https://www.kaggle.com/competitions/house-prices-advanced-regression-techniques
 - Repository URL: https://github.com/DanelLyuba/itb-3004-kaggle-final-project
+
 Follow the submission steps in [README.md](README.md).
 
 ## Prediction task and data
@@ -55,7 +56,8 @@ Follow the submission steps in [README.md](README.md).
 4. `Id` is dropped. `YrSold` is not a feature, because the model would have to extrapolate to an unseen year.
 5. In the A-level experiment, the conformal calibration set is carved out of the training window only.
 6. Hyperparameters were fixed in advance, and the only choices made from the data used the validation windows.
-7. Feature availability: all features describe the house and are known when it is listed. `SaleCondition` and `SaleType` are known at the time of sale; I kept them, but they would not be available for a valuation long before a sale. This is noted as a limitation.
+7. **Automated tests** ([tests/test_project.py](tests/test_project.py), `python -m pytest -q`, 10 tests) check the guards above in code: train and test are disjoint and ordered in time; every validation window trains only on earlier sales; the target, `Id` and split columns are not features; engineered features are row-wise (computing them on 5 rows equals computing them on all rows); imputer medians come from the training rows only; the neighbourhood baseline learns from training rows only; CQR calibration rows lie inside the training window and are its latest sales. Two further tests check the conformal quantile formula and its coverage on simulated exchangeable data.
+8. Feature availability: all features describe the house and are known when it is listed. `SaleCondition` and `SaleType` are known at the time of sale; I kept them, but they would not be available for a valuation long before a sale. This is noted as a limitation.
 
 ## Metric, baseline, and experiments
 
@@ -108,6 +110,18 @@ Follow the submission steps in [README.md](README.md).
 | Baseline: neighbourhood median | 0.2549 | $35,880 | – | – |
 | **GBM, log target, depth 3** | **0.1135** | **$14,236** | **$10,021** | **8.6 %** |
 
+**Uncertainty of the test score** (`results/test_all_models_bootstrap.csv`; 2,000 bootstrap resamples of the 175 test houses). The selected model's RMSE is 0.1135 with 95 % CI [0.095, 0.132]. Its advantage over the neighbourhood baseline is clear: the paired difference is 0.141 [0.112, 0.172]. For context only, the other trained models were also refit and scored on the test set *after* the choice was fixed; this was not used to re-select:
+
+| Model | Test RMSE (log) [95 % CI] | Paired difference vs selected [95 % CI] |
+|---|---|---|
+| Baseline: neighbourhood median | 0.255 [0.225, 0.285] | +0.141 [+0.112, +0.172] |
+| Ridge, log-price target | 0.121 [0.105, 0.136] | +0.008 [−0.002, +0.018] |
+| GBM, log-price target (unlimited depth) | 0.117 [0.102, 0.132] | +0.004 [−0.008, +0.015] |
+| Random forest, log target | 0.127 [0.108, 0.145] | +0.014 [+0.004, +0.025] |
+| **GBM, log target, depth 3 (selected)** | **0.114 [0.095, 0.132]** | – |
+
+The selected model also has the lowest test error, but its lead over the unlimited-depth GBM and the log-target Ridge is within noise (both CIs of the difference include 0). Only the random forest and the baselines are reliably worse. With 175 test houses, differences below about 0.01 cannot be resolved.
+
 The test error is lower than the validation mean (0.135). Two likely reasons: the final model trains on more data (1,285 vs at most 1,110 sales), and the 2010 window contains fewer non-standard sales (12 % vs 18 % in the whole dataset). With only 175 test houses this difference is within the range of window-to-window variation.
 
 ![Test predictions](figures/03_test_pred_vs_actual.png)
@@ -159,22 +173,29 @@ The test error is lower than the validation mean (0.135). Two likely reasons: th
    ```
 2. **Data.** Join the competition on its Kaggle page (accept the rules). Put your Kaggle API token in `~/.kaggle/kaggle.json` (never commit it; it is in `.gitignore`). Then:
    ```bash
-   kaggle competitions download -c house-prices-advanced-regression-techniques -p data
-   unzip data/house-prices-advanced-regression-techniques.zip -d data
+   python scripts/download_data.py
    ```
-   Only `data/train.csv` is used. The scripts warn if its SHA-1 differs from the original file.
-3. **Run, in this order, from the repository root:**
+   The script downloads the archive with the Kaggle CLI, extracts it with Python (works on Windows, no `unzip` needed) and checks that `data/train.csv` has the SHA-1 of the original Kaggle file. Alternatively, download `train.csv` manually from the Data tab into `data/` and run the script to verify it. Only `data/train.csv` is used.
+3. **Run everything with one command** from the repository root:
    ```bash
-   python src/run_main.py     # EDA, CV, final test, error analysis   (~40 s)
-   python src/run_cqr.py      # A-level CQR experiment + robustness   (~4 min)
+   python scripts/run_all.py
    ```
+   This runs, in order and stopping at the first failure:
+   1. `scripts/download_data.py` (data and checksum);
+   2. `python -m pytest -q tests` (10 leakage and correctness tests, about 5 s);
+   3. `src/run_main.py` (EDA, CV, final test, bootstrap CIs, error analysis; about 1 min);
+   4. `src/run_cqr.py` (A-level CQR experiment and robustness; about 4 min).
+
    Outputs: tables in `results/` (CSV + `summary_main.json`, `summary_cqr.json`), figures in `figures/`.
-4. **Seeds.** `SEED = 42` in `src/common.py` is used for all model `random_state`s and permutation importance. The control experiment uses random splits with seeds 42–61 (and 142–161 for the scale check). Time splits are deterministic. A rerun reproduces every number in this report.
+4. **Seeds.** `SEED = 42` in `src/common.py` is used for all model `random_state`s, permutation importance and the bootstrap. The control experiment uses random splits with seeds 42–61 (and 142–161 for the scale check). Time splits are deterministic. A rerun reproduces every number in this report.
 
 Code layout:
 - `src/common.py`: data loading and checks, features, time split, model definitions, plot style.
+- `src/cqr.py`: the CQR method (conformal quantile, calibration split, the four interval methods).
 - `src/run_main.py`: B-level experiments.
 - `src/run_cqr.py`: A-level experiments.
+- `tests/test_project.py`: leakage and correctness tests.
+- `scripts/download_data.py`, `scripts/run_all.py`: data download and one-command reproduction.
 
 ## Sources and assistance
 
@@ -190,7 +211,7 @@ Defence outline with the order of figures, a live reproduction plan and prepared
 
 ## Related machine learning paper (A level)
 
-**Citation.** Romano, Y., Patterson, E., & Candès, E. J. (2019). Conformalized Quantile Regression. *Advances in Neural Information Processing Systems 32 (NeurIPS 2019)*, pp. 3543–3553. https://proceedings.neurips.cc/paper/2019/hash/5103c3584b063c431bd1268e9b5e76fb-Abstract.html · arXiv: https://arxiv.org/abs/1905.03222
+**Citation.** Romano, Y., Patterson, E., & Candès, E. J. (2019). Conformalized Quantile Regression. *Advances in Neural Information Processing Systems 32 (NeurIPS 2019)*. https://proceedings.neurips.cc/paper/2019/hash/5103c3584b063c431bd1268e9b5e76fb-Abstract.html · arXiv: https://arxiv.org/abs/1905.03222
 
 **Research question.** How can we build prediction intervals that have valid coverage in finite samples *without* distributional assumptions (as conformal prediction does), but whose width adapts to how uncertain each individual prediction is (as quantile regression does)?
 
@@ -198,7 +219,7 @@ Defence outline with the order of figures, a live reproduction plan and prepared
 1. Split the training data into a *proper training set* and a *calibration set*.
 2. Fit lower and upper quantile regressors (α/2 and 1−α/2) on the proper set.
 3. On the calibration set, compute the conformity score E = max(q̂_lo(x) − y, y − q̂_hi(x)): how far the true value falls outside the quantile band.
-4. Take its ⌈(n+1)(1−α)⌉/n empirical quantile Q.
+4. Take Q = the k-th smallest score, with k = ⌈(n+1)(1−α)⌉ (a finite-sample correction of the 1−α quantile).
 5. The interval for a new point is [q̂_lo(x) − Q, q̂_hi(x) + Q].
 
 **Key findings and limitation.**
@@ -206,7 +227,9 @@ Defence outline with the order of figures, a live reproduction plan and prepared
 - In experiments on regression benchmarks, CQR tends to give shorter intervals than other conformal methods, because the width varies with x.
 - **Limitation:** the guarantee is *marginal* (on average over all x), not conditional on x, and it relies on exchangeability.
 
-**Idea adapted.** I added the CQR calibration step to my house-price model, to give each prediction a 90 % price interval (α = 0.10). The quantile models are the same GBM as the final point model (depth 3, log price, same features and pipeline) with quantile loss at 5 % and 95 %. In each training window, the most recent 25 % of sales form the calibration set, so even calibration respects time. Code: `fit_intervals()` in [src/run_cqr.py](src/run_cqr.py).
+**Idea adapted.** I added the CQR calibration step to my house-price model, to give each prediction a 90 % price interval (α = 0.10). The quantile models are the same GBM as the final point model (depth 3, log price, same features and pipeline) with quantile loss at 5 % and 95 %. In each training window, the most recent 25 % of sales form the calibration set, so even calibration respects time. Code: `conformal_q()` and `fit_intervals()` in [src/cqr.py](src/cqr.py), experiments in [src/run_cqr.py](src/run_cqr.py).
+
+**Implementation note.** A unit test (`test_conformal_quantile_uses_finite_sample_correction`) caught an error in my first version of the conformal quantile. It used `np.quantile(..., method="higher")` at level ⌈(n+1)(1−α)⌉/n, which, combined with floating-point rounding (20 × 0.9 = 18.000000000000004), picked one order statistic too high and made the CQR and SC intervals slightly too wide. The fix takes the k-th smallest score directly. All numbers below come from the corrected version; the uncalibrated QR arms and the point model were unaffected.
 
 **Controlled comparison: same expanding windows and same 2010 test set as the main experiment.**
 
@@ -225,45 +248,47 @@ Defence outline with the order of figures, a live reproduction plan and prepared
 |---|---|---|---|---|---|---|---|
 | QR-full | 76.3 % | 76.4 % | 81.0 % | 72.0 % | 76.4 % | 72.0 % | $52,464 |
 | QR-proper | 73.1 % | 77.7 % | 79.8 % | 68.6 % | 74.8 % | 74.9 % | $53,841 |
-| **CQR** | 96.8 % | 89.9 % | 87.7 % | 88.0 % | **90.6 %** | **93.7 %** | $81,702 |
-| SC | 96.8 % | 84.5 % | 86.5 % | 88.6 % | 89.1 % | 92.0 % | $74,260 |
+| **CQR** | 96.8 % | 88.5 % | 87.1 % | 88.0 % | **90.1 %** | **93.7 %** | $81,633 |
+| SC | 96.8 % | 83.8 % | 86.5 % | 88.0 % | 88.8 % | 92.0 % | $73,137 |
+
+Test coverage with 95 % bootstrap CI (`results/cqr_test_bootstrap_ci.csv`): QR-full 72.0 % [65.1, 78.9], QR-proper 74.9 % [68.6, 81.1], **CQR 93.7 % [90.3, 97.1]**, SC 92.0 % [88.0, 96.0]. The CIs of QR-full and CQR do not overlap, so the effect of the idea is far larger than test-set noise.
 
 ![CQR main comparison](figures/06_cqr_main.png)
 
-- **Coverage: hypothesis confirmed.** Without the conformal step, the "90 %" intervals cover only 69–81 % of sales: they are over-confident. With the CQR step, on the same windows, coverage rises to 88–97 % (mean 90.6 %; 93.7 % on the 2010 test). The QR-proper arm shows the gain comes from the calibration step itself, not from different training data.
-- **Width: the paper's efficiency claim is *not* reproduced.** CQR intervals are wider than SC on average ($81.7k vs $74.3k on test; 17 % wider over the validation windows), while the median widths are almost equal ($64.5k vs $63.6k).
+- **Coverage: hypothesis confirmed.** Without the conformal step, the "90 %" intervals cover only 69–81 % of sales: they are over-confident. With the CQR step, on the same windows, coverage rises to 87–97 % (mean 90.1 %; 93.7 % on the 2010 test). The QR-proper arm shows the gain comes from the calibration step itself, not from different training data.
+- **Width: the paper's efficiency claim is *not* reproduced.** CQR intervals are wider than SC on average ($81.6k vs $73.1k on test; 17 % wider over the validation windows), while the median widths are almost equal ($64.4k vs $62.6k).
 - **Conditional coverage (test, by price band, `results/cqr_test_coverage_by_price_band.csv`).** CQR covers 83.7 % of cheap houses (< $130k, n = 49), 98.6 % at $130–200k (n = 73), 97.5 % at $200–300k (n = 40) and 92.3 % above $300k (n = 13). The guarantee is *marginal*: the over-valued cheap houses from the main error analysis are exactly where intervals miss. This is the limitation the paper states.
 
 **Why CQR is not narrower here: a follow-up check** (`results/cqr_scale_check_summary.csv`, 20 random exchangeable splits). CQR's advantage should come from heteroscedasticity, and the log transform already removes most of it: on the log scale, a constant-width interval is proportional to price in dollars. Repeating CQR vs SC on **raw dollar prices**:
 
 | Scale | Method | Coverage | Mean width | Median width |
 |---|---|---|---|---|
-| log price | CQR | 91.2 % | $79,053 | $63,784 |
-| log price | SC | 91.2 % | $70,406 | $63,739 |
-| raw price | CQR | 91.5 % | $80,843 | **$65,094** |
-| raw price | SC | 91.4 % | $75,286 | $75,286 |
+| log price | CQR | 90.9 % | $78,342 | $63,139 |
+| log price | SC | 90.8 % | $69,473 | $62,894 |
+| raw price | CQR | 91.1 % | $79,999 | **$64,249** |
+| raw price | SC | 90.9 % | $74,042 | $74,042 |
 
-On raw prices, CQR gives a typical (median) house a **14 % narrower** interval than SC, which is the adaptivity the paper describes. It pays for that with very wide intervals for the few expensive, unusual houses, so the *mean* width is still larger. In our setting, "shorter intervals" holds for the typical house, but only when the target is heteroscedastic.
+On raw prices, CQR gives a typical (median) house a **13 % narrower** interval than SC, which is the adaptivity the paper describes. It pays for that with very wide intervals for the few expensive, unusual houses, so the *mean* width is still larger. In our setting, "shorter intervals" holds for the typical house, but only when the target is heteroscedastic.
 
 **Robustness check: a later validation window (time shift).** The guarantee assumes exchangeability; a model calibrated on old data and applied to later sales violates it. This is justified because a real valuation tool is calibrated once and then used for months. Everything (quantile models and calibration) is fitted *once* on 2006–2007 sales and evaluated, without refitting, on ever later windows up to the 2010 test. Control: 20 random (exchangeable) 80/20 splits, where the theory should hold. Results in `results/cqr_robustness_stale.csv` and `results/cqr_control_summary.csv`:
 
 | Evaluation window | 2008 H1 | 2008 H2 | 2009 H1 | 2009 H2 | 2010 (test) |
 |---|---|---|---|---|---|
-| CQR, stale calibration | 96.8 % | 96.0 % | 93.9 % | 90.3 % | 94.3 % |
+| CQR, stale calibration | 96.8 % | 95.3 % | 92.6 % | 89.1 % | 93.1 % |
 | QR-full, stale | 76.3 % | 73.0 % | 80.4 % | 66.9 % | 72.0 % |
-| SC, stale | 96.8 % | 96.0 % | 94.5 % | 94.3 % | 94.3 % |
-| CQR, refit every window | 96.8 % | 89.9 % | 87.7 % | 88.0 % | 93.7 % |
+| SC, stale | 96.8 % | 96.0 % | 94.5 % | 92.6 % | 93.7 % |
+| CQR, refit every window | 96.8 % | 88.5 % | 87.1 % | 88.0 % | 93.7 % |
 
 | Control: random splits (20 repeats) | Coverage mean (min–max) | Mean width |
 |---|---|---|
 | QR-full | 78.3 % (74.3–83.2) | $56,677 |
-| CQR | **91.2 % (88.0–94.5)** | $79,461 |
-| SC | 91.6 % (86.6–95.2) | $72,623 |
+| CQR | **90.8 % (87.0–94.5)** | $78,523 |
+| SC | 91.4 % (86.6–95.2) | $71,282 |
 
 ![Robustness](figures/07_cqr_robustness_stale.png)
 
-- **Under exchangeability the paper's guarantee holds** (CQR 91.2 % on average, never below 88 %). This also validates my implementation.
-- **Under time shift, stale CQR still stays above 90 %, but the margin shrinks as the gap grows:** 96.8 % → 90.3 % by 2009 H2. Coverage held for two reasons. First, the 2006–2007 calibration set produced a *large* correction (Q = 0.122 on the log scale, vs 0.043–0.079 when recalibrated on later data), so the stale intervals are conservative: about 21 % wider on the test set ($98.8k vs $81.7k). Second, Ames prices fell only about 7 % (median $167k → $155k), a mild shift.
+- **Under exchangeability the paper's guarantee holds:** CQR averages 90.8 % over 20 random splits (single splits range 87.0–94.5 %, as expected with about 290 test houses each). This also validates my implementation.
+- **Under time shift, stale CQR coverage erodes as the gap grows:** 96.8 % → 95.3 % → 92.6 % → **89.1 % by 2009 H2**, slightly below the 90 % target, before 93.1 % on the 2010 test. It stayed near the target for two reasons. First, the 2006–2007 calibration set produced a *large* correction (Q = 0.114 on the log scale, vs 0.040–0.079 when recalibrated on later data), so the stale intervals are conservative: about 18 % wider on the test set ($96.1k vs $81.6k). Second, Ames prices fell only about 7 % (median $167k → $155k), a mild shift.
 - **The uncalibrated QR stays badly under-covered throughout** (67–80 %). So the calibration step matters much more than staleness.
 
 **What this says about the paper in my setting.**
@@ -273,5 +298,5 @@ On raw prices, CQR gives a typical (median) house a **14 % narrower** interval t
   - Coverage is marginal, not conditional: it is uneven across price bands.
 - **Differs:**
   - CQR was *not* more efficient than standard split conformal on the log-price target. Its adaptivity only pays off for typical houses on the raw dollar scale.
-  - The paper's benchmarks used random splits. Under a realistic time shift the guarantee is no longer formal; here it survived only thanks to a conservative calibration and a mild price shift.
+  - The paper's benchmarks used random splits. Under a realistic time shift the guarantee is no longer formal: stale coverage drifted down and fell below target (89.1 %) after two years, despite a conservative early calibration and only a mild price shift.
 - **Practical lesson for the valuation tool:** recalibrate regularly on recent sales, and report coverage per price band.

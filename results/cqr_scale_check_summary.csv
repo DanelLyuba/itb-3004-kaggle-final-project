@@ -1,5 +1,5 @@
 scale,method,mean_coverage,mean_width_usd,median_width_usd
-log price,CQR,0.9115,79053.0769,63783.9106
-log price,SC,0.9118,70405.7227,63739.0534
-raw price ($),CQR,0.9146,80842.761,65093.6249
-raw price ($),SC,0.9135,75285.9018,75285.9018
+log price,CQR,0.9091,78341.9435,63139.3565
+log price,SC,0.9082,69473.2891,62894.1398
+raw price ($),CQR,0.911,79998.5434,64249.4072
+raw price ($),SC,0.9094,74042.4993,74042.4993

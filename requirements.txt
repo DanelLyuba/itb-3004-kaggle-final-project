@@ -2,6 +2,7 @@
 numpy==2.5.3
 pandas==3.0.5
 scikit-learn==1.9.1
-scipy==1.18.1
 matplotlib==3.11.2
+scipy==1.18.1     # installed with scikit-learn; pinned for exact reproducibility
+pytest==9.1.1     # leakage / correctness tests in tests/
 kaggle            # only needed to download the data with the Kaggle CLI

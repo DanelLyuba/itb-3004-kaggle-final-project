@@ -1,0 +1,9 @@
+model,selected,RMSE_log,ci_low,ci_high,MAE_usd,diff_vs_final,diff_ci_low,diff_ci_high,share_boot_final_better
+Baseline: global median,False,0.4058,0.3578,0.4554,55484.6,0.2922,0.2444,0.3426,1.0
+Baseline: neighbourhood median,False,0.2549,0.2248,0.2847,35880.2286,0.1414,0.1124,0.1716,1.0
+"Ridge, raw-price target",False,0.143,0.1179,0.1706,17066.4542,0.0294,0.0115,0.047,0.999
+"Ridge, log-price target",False,0.121,0.105,0.1362,15968.9659,0.0075,-0.0021,0.0177,0.93
+"GBM, raw-price target",False,0.1218,0.103,0.1399,16088.0259,0.0083,0.0006,0.0162,0.983
+"GBM, log-price target",False,0.1175,0.102,0.1322,16127.658,0.0039,-0.0076,0.0146,0.783
+"GBM, log target, depth 3",True,0.1135,0.0953,0.1315,14235.5782,0.0,0.0,0.0,0.0
+"Random forest, log target",False,0.1273,0.108,0.1453,15888.0878,0.0138,0.0039,0.0246,0.998

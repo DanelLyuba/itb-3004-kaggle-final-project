@@ -1,81 +1,81 @@
 eval,method,n,coverage,mean_width_usd,median_width_usd,width_log_sd,repeat,scale
-random split 0,CQR,292,0.9212,77214.7699,62355.6167,0.1832,0,log price
-random split 0,SC,292,0.9349,78397.749,72822.8557,0.0,0,log price
-random split 0,CQR,292,0.9075,78658.038,62062.9805,0.1955,0,raw price ($)
-random split 0,SC,292,0.9144,80227.4989,80227.4989,0.2866,0,raw price ($)
-random split 1,CQR,292,0.9281,77197.9117,60613.5363,0.1897,1,log price
-random split 1,SC,292,0.9178,66681.9684,60760.1815,0.0,1,log price
-random split 1,CQR,292,0.9212,77008.1613,58909.6052,0.2015,1,raw price ($)
-random split 1,SC,292,0.9384,80429.526,80429.526,0.2088,1,raw price ($)
-random split 2,CQR,292,0.9315,80654.7823,64601.965,0.1673,2,log price
-random split 2,SC,292,0.9486,78273.6601,72315.8794,0.0,2,log price
-random split 2,CQR,292,0.9212,83667.0197,68900.4497,0.1604,2,raw price ($)
-random split 2,SC,292,0.9452,83427.3252,83427.3252,0.1992,2,raw price ($)
-random split 3,CQR,292,0.9041,75915.4793,64982.0762,0.1491,3,log price
-random split 3,SC,292,0.9144,73792.556,68260.6915,0.0,3,log price
-random split 3,CQR,292,0.911,77641.2141,67597.962,0.1568,3,raw price ($)
-random split 3,SC,292,0.9075,76669.4487,76669.4487,0.1917,3,raw price ($)
-random split 4,CQR,292,0.9007,74436.5211,61446.476,0.1669,4,log price
-random split 4,SC,292,0.8767,61988.9889,55990.3593,0.0,4,log price
-random split 4,CQR,292,0.9144,78475.041,66090.4018,0.1709,4,raw price ($)
-random split 4,SC,292,0.887,62043.5959,62043.5959,0.1474,4,raw price ($)
-random split 5,CQR,292,0.8973,80504.9739,61575.8617,0.2054,5,log price
-random split 5,SC,292,0.9212,72259.2156,64206.7384,0.0,5,log price
-random split 5,CQR,292,0.8801,84345.5825,66231.8275,0.2123,5,raw price ($)
-random split 5,SC,292,0.8938,65966.4365,65966.4365,0.64,5,raw price ($)
-random split 6,CQR,292,0.8973,76983.1946,59186.6642,0.2076,6,log price
-random split 6,SC,292,0.9075,69206.373,62399.128,0.0,6,log price
-random split 6,CQR,292,0.9041,80302.1384,62879.3918,0.2234,6,raw price ($)
-random split 6,SC,292,0.8904,69898.445,69898.445,0.1944,6,raw price ($)
-random split 7,CQR,292,0.9041,84288.7018,66006.1899,0.2016,7,log price
-random split 7,SC,292,0.8904,64987.5336,56914.015,0.0,7,log price
-random split 7,CQR,292,0.9144,82535.1699,66395.0005,0.1977,7,raw price ($)
-random split 7,SC,292,0.9007,67936.6171,67936.6171,0.1603,7,raw price ($)
-random split 8,CQR,292,0.9041,79537.1603,64671.2383,0.1754,8,log price
-random split 8,SC,292,0.9212,73633.3187,68178.7318,0.0,8,log price
-random split 8,CQR,292,0.9349,88465.1732,75639.8359,0.1955,8,raw price ($)
-random split 8,SC,292,0.8973,70232.2356,70232.2356,0.2025,8,raw price ($)
-random split 9,CQR,292,0.9247,82028.0408,69078.0007,0.1698,9,log price
-random split 9,SC,292,0.9144,72906.5716,67607.5111,0.0,9,log price
-random split 9,CQR,292,0.9247,83502.0473,69620.9771,0.1826,9,raw price ($)
-random split 9,SC,292,0.911,76388.1078,76388.1078,0.191,9,raw price ($)
-random split 10,CQR,292,0.8973,79684.5464,68480.9073,0.1555,10,log price
-random split 10,SC,292,0.9418,79940.6181,73684.826,0.0,10,log price
-random split 10,CQR,292,0.911,81195.5114,67913.697,0.1633,10,raw price ($)
-random split 10,SC,292,0.9212,78229.4792,78229.4792,0.2328,10,raw price ($)
-random split 11,CQR,292,0.8973,83425.612,64859.7945,0.1931,11,log price
-random split 11,SC,292,0.8801,66371.9157,61643.2698,0.0,11,log price
-random split 11,CQR,292,0.8904,80020.4234,58663.3164,0.2081,11,raw price ($)
-random split 11,SC,292,0.9281,84540.8283,84540.8283,0.2249,11,raw price ($)
-random split 12,CQR,292,0.9144,77200.6376,61941.2258,0.1706,12,log price
-random split 12,SC,292,0.9007,64225.9496,58049.5949,0.0,12,log price
-random split 12,CQR,292,0.9212,80415.726,63951.481,0.1842,12,raw price ($)
-random split 12,SC,292,0.9178,69163.7175,69163.7175,0.1915,12,raw price ($)
-random split 13,CQR,292,0.9007,79797.5655,62673.2879,0.1804,13,log price
-random split 13,SC,292,0.8938,66425.6616,58167.0323,0.0,13,log price
-random split 13,CQR,292,0.9041,80417.6457,63933.5005,0.1883,13,raw price ($)
-random split 13,SC,292,0.9349,71933.5807,71933.5807,0.1721,13,raw price ($)
-random split 14,CQR,292,0.9623,84687.7828,66154.824,0.2013,14,log price
-random split 14,SC,292,0.9486,77937.6794,69308.7242,0.0,14,log price
-random split 14,CQR,292,0.9795,92327.1791,72137.1703,0.2176,14,raw price ($)
-random split 14,SC,292,0.9247,78793.8249,78793.8249,0.2286,14,raw price ($)
-random split 15,CQR,292,0.911,78884.7708,63970.2639,0.1861,15,log price
-random split 15,SC,292,0.887,63199.1298,57683.7631,0.0,15,log price
-random split 15,CQR,292,0.9178,80377.4425,64504.2709,0.1902,15,raw price ($)
-random split 15,SC,292,0.9418,84048.4676,84048.4676,0.2124,15,raw price ($)
-random split 16,CQR,292,0.911,68274.4438,57285.4553,0.1851,16,log price
-random split 16,SC,292,0.9384,70909.4665,63462.2943,0.0,16,log price
-random split 16,CQR,292,0.9384,72020.4222,58620.9364,0.1878,16,raw price ($)
-random split 16,SC,292,0.911,75564.3128,75564.3128,0.1873,16,raw price ($)
-random split 17,CQR,292,0.8904,74615.2467,60241.1114,0.1887,17,log price
-random split 17,SC,292,0.8836,61153.5522,54265.1172,0.0,17,log price
-random split 17,CQR,292,0.8973,73301.9485,58356.7227,0.1911,17,raw price ($)
-random split 17,SC,292,0.887,67349.7984,67349.7984,0.1988,17,raw price ($)
-random split 18,CQR,292,0.9212,82242.1645,66314.1485,0.1808,18,log price
-random split 18,SC,292,0.9212,74847.9326,65195.6401,0.0,18,log price
-random split 18,CQR,292,0.9007,79384.0423,63115.9404,0.1978,18,raw price ($)
-random split 18,SC,292,0.9007,75441.6058,75441.6058,0.2015,18,raw price ($)
-random split 19,CQR,292,0.911,83487.2322,69239.5686,0.1984,19,log price
-random split 19,SC,292,0.8938,70974.6143,63864.7151,0.0,19,log price
-random split 19,CQR,292,0.8973,82795.2943,66347.0307,0.2215,19,raw price ($)
-random split 19,SC,292,0.9178,87433.1842,87433.1842,0.2408,19,raw price ($)
+random split 0,CQR,292,0.9178,76285.1111,61552.0991,0.1832,0,log price
+random split 0,SC,292,0.9315,78070.2385,72518.6346,0.0,0,log price
+random split 0,CQR,292,0.9075,77913.8734,61318.8159,0.1951,0,raw price ($)
+random split 0,SC,292,0.9041,76780.4924,76780.4924,0.2498,0,raw price ($)
+random split 1,CQR,292,0.9281,77123.76,60534.8059,0.1897,1,log price
+random split 1,SC,292,0.9178,66129.7259,60256.9817,0.0,1,log price
+random split 1,CQR,292,0.9212,76166.1272,58067.5711,0.2015,1,raw price ($)
+random split 1,SC,292,0.9384,79942.556,79942.556,0.2072,1,raw price ($)
+random split 2,CQR,292,0.9315,79922.0037,63881.8073,0.1673,2,log price
+random split 2,SC,292,0.9418,77089.7516,71222.0839,0.0,2,log price
+random split 2,CQR,292,0.9075,81642.8114,66876.2414,0.1595,2,raw price ($)
+random split 2,SC,292,0.9452,83223.6423,83223.6423,0.1986,2,raw price ($)
+random split 3,CQR,292,0.9041,75701.9719,64709.9869,0.1491,3,log price
+random split 3,SC,292,0.8973,70914.4999,65598.3891,0.0,3,log price
+random split 3,CQR,292,0.9075,76566.2848,66523.0327,0.1563,3,raw price ($)
+random split 3,SC,292,0.9041,76007.8852,76007.8852,0.1897,3,raw price ($)
+random split 4,CQR,292,0.9007,74426.4839,61437.6923,0.1669,4,log price
+random split 4,SC,292,0.8767,61963.1987,55967.0647,0.0,4,log price
+random split 4,CQR,292,0.911,77931.1491,65546.5099,0.1705,4,raw price ($)
+random split 4,SC,292,0.8836,61514.4596,61514.4596,0.1459,4,raw price ($)
+random split 5,CQR,292,0.8973,80455.3826,61545.172,0.2054,5,log price
+random split 5,SC,292,0.9041,70615.7028,62746.3767,0.0,5,log price
+random split 5,CQR,292,0.8767,83824.5402,65710.7853,0.2122,5,raw price ($)
+random split 5,SC,292,0.8836,64039.479,64039.479,0.6385,5,raw price ($)
+random split 6,CQR,292,0.8938,76858.1701,59076.6418,0.2076,6,log price
+random split 6,SC,292,0.8938,66521.9505,59978.7494,0.0,6,log price
+random split 6,CQR,292,0.9007,79473.3339,62050.5874,0.2227,6,raw price ($)
+random split 6,SC,292,0.8904,68599.7474,68599.7474,0.19,6,raw price ($)
+random split 7,CQR,292,0.9041,83953.5814,65678.5293,0.2016,7,log price
+random split 7,SC,292,0.887,64008.6086,56056.7036,0.0,7,log price
+random split 7,CQR,292,0.911,82118.2357,65978.0663,0.1975,7,raw price ($)
+random split 7,SC,292,0.8973,66628.0924,66628.0924,0.1568,7,raw price ($)
+random split 8,CQR,292,0.9041,79411.2397,64551.9417,0.1754,8,log price
+random split 8,SC,292,0.9212,73067.6247,67654.9432,0.0,8,log price
+random split 8,CQR,292,0.9349,87678.8442,74853.5069,0.1948,8,raw price ($)
+random split 8,SC,292,0.8973,67939.3425,67939.3425,0.1944,8,raw price ($)
+random split 9,CQR,292,0.9247,81902.2654,68923.5357,0.1698,9,log price
+random split 9,SC,292,0.9144,72764.8128,67476.0557,0.0,9,log price
+random split 9,CQR,292,0.9212,82740.9991,68859.9289,0.1817,9,raw price ($)
+random split 9,SC,292,0.911,76279.6153,76279.6153,0.1907,9,raw price ($)
+random split 10,CQR,292,0.8938,77474.807,65848.1528,0.1555,10,log price
+random split 10,SC,292,0.9418,78323.9865,72194.7047,0.0,10,log price
+random split 10,CQR,292,0.9041,80423.9771,67142.1627,0.1628,10,raw price ($)
+random split 10,SC,292,0.9212,78081.7639,78081.7639,0.2321,10,raw price ($)
+random split 11,CQR,292,0.8938,82167.9287,63940.452,0.1931,11,log price
+random split 11,SC,292,0.8801,65605.3455,60931.3135,0.0,11,log price
+random split 11,CQR,292,0.8836,78621.3138,57264.2068,0.208,11,raw price ($)
+random split 11,SC,292,0.9281,83971.698,83971.698,0.223,11,raw price ($)
+random split 12,CQR,292,0.8973,74096.015,59563.4322,0.1706,12,log price
+random split 12,SC,292,0.9007,64074.4857,57912.6967,0.0,12,log price
+random split 12,CQR,292,0.9178,78626.3711,62162.1261,0.1834,12,raw price ($)
+random split 12,SC,292,0.8938,67812.8522,67812.8522,0.1864,12,raw price ($)
+random split 13,CQR,292,0.8973,79544.7395,62406.3859,0.1804,13,log price
+random split 13,SC,292,0.8938,66415.795,58158.3924,0.0,13,log price
+random split 13,CQR,292,0.9041,80354.6723,63870.5271,0.1883,13,raw price ($)
+random split 13,SC,292,0.9349,71843.8873,71843.8873,0.1719,13,raw price ($)
+random split 14,CQR,292,0.9623,84419.0648,65948.6349,0.2013,14,log price
+random split 14,SC,292,0.9486,76642.2933,68156.7582,0.0,14,log price
+random split 14,CQR,292,0.9795,92057.5446,71867.5359,0.2174,14,raw price ($)
+random split 14,SC,292,0.9212,78106.3706,78106.3706,0.2258,14,raw price ($)
+random split 15,CQR,292,0.911,78585.1465,63673.6864,0.1861,15,log price
+random split 15,SC,292,0.887,62629.6155,57163.9501,0.0,15,log price
+random split 15,CQR,292,0.9178,79993.79,64120.6184,0.1899,15,raw price ($)
+random split 15,SC,292,0.9384,83344.8036,83344.8036,0.2102,15,raw price ($)
+random split 16,CQR,292,0.911,67925.0994,57017.9528,0.1851,16,log price
+random split 16,SC,292,0.9281,69449.8991,62156.016,0.0,16,log price
+random split 16,CQR,292,0.9178,69558.9531,56159.4673,0.1865,16,raw price ($)
+random split 16,SC,292,0.911,75326.4645,75326.4645,0.1866,16,raw price ($)
+random split 17,CQR,292,0.8904,74524.2311,60172.6355,0.1887,17,log price
+random split 17,SC,292,0.8836,60529.6708,53711.5108,0.0,17,log price
+random split 17,CQR,292,0.8973,73148.3875,58203.1617,0.191,17,raw price ($)
+random split 17,SC,292,0.8836,66806.043,66806.043,0.1968,17,raw price ($)
+random split 18,CQR,292,0.911,80193.146,64403.7545,0.1808,18,log price
+random split 18,SC,292,0.9212,74240.527,64666.5646,0.0,18,log price
+random split 18,CQR,292,0.9007,79235.2167,62967.1148,0.1977,18,raw price ($)
+random split 18,SC,292,0.8836,67537.6509,67537.6509,0.1758,18,raw price ($)
+random split 19,CQR,292,0.9075,81868.7217,67919.8308,0.1984,19,log price
+random split 19,SC,292,0.8938,70408.0491,63354.9057,0.0,19,log price
+random split 19,CQR,292,0.8973,81894.4417,65446.1781,0.2209,19,raw price ($)
+random split 19,SC,292,0.9178,87063.139,87063.139,0.2394,19,raw price ($)

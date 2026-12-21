@@ -113,6 +113,35 @@ for bname in ["Baseline: global median", "Baseline: neighbourhood median"]:
 summary["test_baselines"] = base
 print("TEST", summary["test"], base)
 
+# bootstrap 95% CIs on the test set (2,000 resamples of the 175 houses, seed 42).
+# All models are refit on 2006-2009 and scored here only AFTER the selection above; these
+# numbers are reported for context and are not used to (re)select a model.
+test_preds = {}
+for name, (e, t) in models.items():
+    test_preds[name] = test["pred_log"].to_numpy() if name == final_name else \
+        K.fit_predict_log(clone(e), t, dev[feats], dev, test[feats])
+y_true = test["logPrice"].to_numpy()
+p_true = test["SalePrice"].to_numpy()
+rng_b = np.random.default_rng(K.SEED)
+B = rng_b.integers(0, len(test), size=(2000, len(test)))
+fin_sq = (test_preds[final_name] - y_true) ** 2
+boot_rows = []
+for name, p in test_preds.items():
+    sq = (p - y_true) ** 2
+    ae = np.abs(np.exp(p) - p_true)
+    r_b = np.sqrt(sq[B].mean(1))
+    d_b = np.sqrt(sq[B].mean(1)) - np.sqrt(fin_sq[B].mean(1))  # paired: this model minus final
+    boot_rows.append({"model": name, "selected": name == final_name,
+                      "RMSE_log": np.sqrt(sq.mean()), "ci_low": np.percentile(r_b, 2.5),
+                      "ci_high": np.percentile(r_b, 97.5), "MAE_usd": ae.mean(),
+                      "diff_vs_final": np.sqrt(sq.mean()) - np.sqrt(fin_sq.mean()),
+                      "diff_ci_low": np.percentile(d_b, 2.5), "diff_ci_high": np.percentile(d_b, 97.5),
+                      "share_boot_final_better": float((d_b > 0).mean())})
+boot = pd.DataFrame(boot_rows)
+boot.round(4).to_csv(K.RES / "test_all_models_bootstrap.csv", index=False)
+summary["test_bootstrap"] = boot.round(4).to_dict("records")
+print(boot.round(4))
+
 # error analysis by groups
 test["Price band"] = pd.cut(test.SalePrice, [0, 130_000, 200_000, 300_000, 1e9],
                             labels=["<130k", "130-200k", "200-300k", ">300k"])

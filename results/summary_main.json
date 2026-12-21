@@ -137,6 +137,104 @@
       "MAE_usd": 35880.0
     }
   },
+  "test_bootstrap": [
+    {
+      "model": "Baseline: global median",
+      "selected": false,
+      "RMSE_log": 0.4058,
+      "ci_low": 0.3578,
+      "ci_high": 0.4554,
+      "MAE_usd": 55484.6,
+      "diff_vs_final": 0.2922,
+      "diff_ci_low": 0.2444,
+      "diff_ci_high": 0.3426,
+      "share_boot_final_better": 1.0
+    },
+    {
+      "model": "Baseline: neighbourhood median",
+      "selected": false,
+      "RMSE_log": 0.2549,
+      "ci_low": 0.2248,
+      "ci_high": 0.2847,
+      "MAE_usd": 35880.2286,
+      "diff_vs_final": 0.1414,
+      "diff_ci_low": 0.1124,
+      "diff_ci_high": 0.1716,
+      "share_boot_final_better": 1.0
+    },
+    {
+      "model": "Ridge, raw-price target",
+      "selected": false,
+      "RMSE_log": 0.143,
+      "ci_low": 0.1179,
+      "ci_high": 0.1706,
+      "MAE_usd": 17066.4542,
+      "diff_vs_final": 0.0294,
+      "diff_ci_low": 0.0115,
+      "diff_ci_high": 0.047,
+      "share_boot_final_better": 0.999
+    },
+    {
+      "model": "Ridge, log-price target",
+      "selected": false,
+      "RMSE_log": 0.121,
+      "ci_low": 0.105,
+      "ci_high": 0.1362,
+      "MAE_usd": 15968.9659,
+      "diff_vs_final": 0.0075,
+      "diff_ci_low": -0.0021,
+      "diff_ci_high": 0.0177,
+      "share_boot_final_better": 0.93
+    },
+    {
+      "model": "GBM, raw-price target",
+      "selected": false,
+      "RMSE_log": 0.1218,
+      "ci_low": 0.103,
+      "ci_high": 0.1399,
+      "MAE_usd": 16088.0259,
+      "diff_vs_final": 0.0083,
+      "diff_ci_low": 0.0006,
+      "diff_ci_high": 0.0162,
+      "share_boot_final_better": 0.983
+    },
+    {
+      "model": "GBM, log-price target",
+      "selected": false,
+      "RMSE_log": 0.1175,
+      "ci_low": 0.102,
+      "ci_high": 0.1322,
+      "MAE_usd": 16127.658,
+      "diff_vs_final": 0.0039,
+      "diff_ci_low": -0.0076,
+      "diff_ci_high": 0.0146,
+      "share_boot_final_better": 0.783
+    },
+    {
+      "model": "GBM, log target, depth 3",
+      "selected": true,
+      "RMSE_log": 0.1135,
+      "ci_low": 0.0953,
+      "ci_high": 0.1315,
+      "MAE_usd": 14235.5782,
+      "diff_vs_final": 0.0,
+      "diff_ci_low": 0.0,
+      "diff_ci_high": 0.0,
+      "share_boot_final_better": 0.0
+    },
+    {
+      "model": "Random forest, log target",
+      "selected": false,
+      "RMSE_log": 0.1273,
+      "ci_low": 0.108,
+      "ci_high": 0.1453,
+      "MAE_usd": 15888.0878,
+      "diff_vs_final": 0.0138,
+      "diff_ci_low": 0.0039,
+      "diff_ci_high": 0.0246,
+      "share_boot_final_better": 0.998
+    }
+  ],
   "top_features": {
     "TotalSF": 0.1,
     "OverallQual": 0.059,
